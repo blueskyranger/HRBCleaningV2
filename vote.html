@@ -98,9 +98,23 @@
       font-size: 15px;
     }
   </style>
+<link rel="stylesheet" href="pin-gate.css">
 </head>
 
 <body>
+<script>document.documentElement.classList.add('pin-locked');</script>
+<div id="pin-overlay">
+  <div class="pin-box">
+    <h2>Enter PIN</h2>
+    <form id="pin-form" autocomplete="off">
+      <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" id="pin-input" placeholder="••••••" required>
+      <button type="submit" id="pin-submit">Unlock</button>
+      <div class="pin-error" id="pin-error"></div>
+    </form>
+  </div>
+</div>
+<script src="pin-gate.js"></script>
+
   <h1>Free Weekend Vote</h1>
   <p class="subtitle">Select your name and tick which Saturdays you are free (AM, PM, or both).</p>
 

@@ -39,9 +39,22 @@
       text-align: center;
     }
   </style>
+<link rel="stylesheet" href="pin-gate.css">
 </head>
 
 <body>
+<script>document.documentElement.classList.add('pin-locked');</script>
+<div id="pin-overlay">
+  <div class="pin-box">
+    <h2>Enter PIN</h2>
+    <form id="pin-form" autocomplete="off">
+      <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" id="pin-input" placeholder="••••••" required>
+      <button type="submit" id="pin-submit">Unlock</button>
+      <div class="pin-error" id="pin-error"></div>
+    </form>
+  </div>
+</div>
+<script src="pin-gate.js"></script>
 
   <h1>AirCon Servicing Schedule</h1>
 
