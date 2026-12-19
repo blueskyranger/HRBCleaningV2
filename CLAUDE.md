@@ -30,6 +30,7 @@ There is no build step. All logic lives inline in each HTML file as `<script typ
 | `stock.html` | Consumables stock tracker | `stock/current` |
 | `schedule.html` | Team roster calendar view | none (reads `schedule-data.js`) |
 | `aircon.html` | A/C service dates | none (static HTML) |
+| `reports.html` | Weekly completion history | `reports/{weekEnding}` (read-only) |
 
 ### `schedule-data.js`
 
