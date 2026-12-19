@@ -35,6 +35,16 @@ There is no build step. All logic lives inline in each HTML file as `<script typ
 
 The single source of truth for the cleaning roster. Both `index.html` (team banner) and `schedule.html` (full table) import from this ES module. To update the schedule, edit only this file.
 
+### PIN lock (`pin-gate.js` / `pin-gate.css`)
+
+Every page (`index.html`, `stock.html`, `schedule.html`, `aircon.html`, `vote.html`, `vote-results.html`) is gated behind a shared 6-digit PIN so a stale bookmarked link doesn't grant access after someone leaves. Only the PIN's SHA-256 hash is stored, in the `PIN_HASH` constant in `pin-gate.js` — never the plaintext PIN.
+
+To rotate the PIN:
+1. Generate the new hash: `node -e "console.log(require('crypto').createHash('sha256').update(process.argv[1]).digest('hex'))" <new-pin>`
+2. Replace `PIN_HASH` in `pin-gate.js` with the new hash, commit, and push.
+
+Rotating the hash automatically re-locks every browser — the unlock flag in `localStorage` stores the hash it was unlocked with, not just a boolean, so it only matches the current PIN. A wrong PIN locks out after 5 attempts for 60 seconds. This is a deterrent, not real security: the hash ships to the client, so anyone willing to brute-force a 6-digit numeric hash locally can bypass it — it only stops someone who has the page link but isn't looking for a workaround.
+
 ### Firebase patterns
 
 - **Anonymous auth** is used on every page that talks to Firestore. All Firestore rules must allow authenticated anonymous users to read and write.
