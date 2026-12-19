@@ -590,6 +590,7 @@ for (const cb of checkboxes) {
         : 0;
 
       const weekEnding = new Date().toISOString().split("T")[0];
+      const team = document.getElementById("current-team").textContent;
 
       // Step 2: save the report to Firestore — if this fails we stop here, nothing is cleared
       await setDoc(doc(db, "reports", weekEnding), {
@@ -598,7 +599,8 @@ for (const cb of checkboxes) {
         state,
         totalTasks,
         completedTasks,
-        completedPercent
+        completedPercent,
+        team
       });
 
       // Step 3: take a snapshot of current checkbox state so undo can restore it

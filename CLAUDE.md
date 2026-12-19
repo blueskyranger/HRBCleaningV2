@@ -57,7 +57,7 @@ Rotating the hash automatically re-locks every browser — the unlock flag in `l
 ### Firestore collections
 
 - `checklists/{listId}` — `{ state: {[dataId]: boolean}, updatedAt: Timestamp }`
-- `reports/{weekEnding}` — `{ weekEnding, savedAt, state, totalTasks, completedTasks, completedPercent }`
+- `reports/{weekEnding}` — `{ weekEnding, savedAt, state, totalTasks, completedTasks, completedPercent, team }` (`team` is the text shown in the team banner at save time, not looked up from `schedule-data.js` after the fact)
 - `stock/current` — `{ items: {[dataId]: string}, updatedAt: Timestamp }`
 
 ## Key conventions
