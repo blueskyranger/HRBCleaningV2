@@ -2,7 +2,7 @@
 // The PIN itself is never stored here - only its SHA-256 hash.
 // To change the PIN: generate a new hash and replace PIN_HASH below.
 //   node -e "console.log(require('crypto').createHash('sha256').update(process.argv[1]).digest('hex'))" 123456
-const PIN_HASH = "89098ac1e86512db9940ffb9366e17fbd62b20ec492a245450f94bc01d5f70fe";
+const PIN_HASH = "99479cd08a3030efd6b68575b97d1accad000669bdd0ce214c9f6b0c207759b0";
 
 const STORAGE_KEY = "hrbPinUnlockedHash";
 const ATTEMPTS_KEY = "hrbPinAttempts";
